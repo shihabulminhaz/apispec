@@ -18,8 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Quality gate card and the Strict mode checkboxes also read a gate of `all` as
   every category, so the card no longer says "passing" beside a failed strict
   check, and add up the findings of one category instead of showing the last.
-  With "redact identifiers" on, source paths inside the project are written
-  relative to it (#1065).
+  With "redact identifiers" on, the Markdown writes source paths inside the
+  project relative to it. The JSON export is not redacted (#1065).
 - **Fiber v3 routes registered with `RouteChain` are documented.**
   `app.RouteChain("/events").Get(list).Post(create)` stored the path on the
   chain and registered each verb on the `Register` it returns, whose `Get` and

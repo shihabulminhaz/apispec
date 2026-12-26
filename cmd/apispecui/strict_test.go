@@ -276,6 +276,16 @@ func TestGateIsReadThroughGatedCategories(t *testing.T) {
 		if !strings.Contains(string(source), "gatedCategories(s.strict") {
 			t.Errorf("%s does not read the gate through gatedCategories", name)
 		}
+		if !strings.Contains(string(source), "gated.has(") {
+			t.Errorf("%s does not use the set gatedCategories returned", name)
+		}
+	}
+	store, err := os.ReadFile(filepath.Join("assets", "js", "store.js"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(store), `picked.includes("all") ? categories : picked`) {
+		t.Error(`gatedCategories does not expand "all" to every category`)
 	}
 }
 

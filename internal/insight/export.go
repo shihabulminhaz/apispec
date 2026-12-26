@@ -53,12 +53,14 @@ func (opts ExportOptions) redactor() func(string) string {
 	}
 	// A source position is absolute, so it names the user's directories. Only a
 	// Go file with a line number is taken for one: in a container the root can be
-	// "/app", which is also how a route may start.
+	// "/app", which is also how a route may start. A comma before a space or an
+	// "@" before a path ends the text ahead of the next position, any other one is
+	// part of the file name.
 	var projectPos *regexp.Regexp
 	if opts.ProjectDir != "" {
 		root := strings.TrimRight(filepath.ToSlash(opts.ProjectDir), "/")
 		root = strings.ReplaceAll(regexp.QuoteMeta(root), "/", `[/\\]`)
-		projectPos = regexp.MustCompile(`(^|[^\w.-])` + root + `[/\\]([^\n:,@]*\.go:\d)`)
+		projectPos = regexp.MustCompile(`(^|[^\w.-])` + root + `[/\\]((?:[^\n:,@]|,[^\s:,@]|@[^\s:,@/\\])*\.go:\d)`)
 	}
 	return func(s string) string {
 		// Before the module path, which a checkout under GOPATH has in its root.
